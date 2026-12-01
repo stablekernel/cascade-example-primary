@@ -72,10 +72,12 @@ ci:
                         artifact_id: artifact-a-a2026120107244723364
                 artifact-b:
                     repo: stablekernel/cascade-example-artifact-b
-                    sha: 8fd8f3554358d0d463cb414bf42d78a47a9907cb
-                    version: v0.1.0-rc.0
-                    deployed_at: "2026-12-01T07:24:44Z"
+                    sha: b202612010725037681
+                    version: v2.0.0
+                    deployed_at: "2026-12-01T07:25:18Z"
                     deployed_by: joshua-temple
+                    artifacts:
+                        artifact_name: widget-b-b202612010725037681
     latest_release:
         version: v0.1.0
         sha: ca61840daff54e4e1610bc2ee4d5593934467f0d
