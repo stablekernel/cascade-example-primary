@@ -73,9 +73,9 @@ jobs:
         with:
           fetch-depth: 0
       - name: Setup CLI
-        uses: stablekernel/cascade/.github/actions/setup-cli@v1.1.4-rc.3
+        uses: stablekernel/cascade/.github/actions/setup-cli@v1.1.4-rc.4
         with:
-          version: v1.1.4-rc.3
+          version: v1.1.4-rc.4
           token: ${{ github.token }}
       - name: Fetch env branches and tags
         run: |
@@ -123,9 +123,9 @@ jobs:
         with:
           fetch-depth: 0
       - name: Setup CLI
-        uses: stablekernel/cascade/.github/actions/setup-cli@v1.1.4-rc.3
+        uses: stablekernel/cascade/.github/actions/setup-cli@v1.1.4-rc.4
         with:
-          version: v1.1.4-rc.3
+          version: v1.1.4-rc.4
           token: ${{ github.token }}
       - name: Fetch env branches and tags
         run: |
@@ -239,9 +239,9 @@ jobs:
         with:
           fetch-depth: 0
       - name: Setup CLI
-        uses: stablekernel/cascade/.github/actions/setup-cli@v1.1.4-rc.3
+        uses: stablekernel/cascade/.github/actions/setup-cli@v1.1.4-rc.4
         with:
-          version: v1.1.4-rc.3
+          version: v1.1.4-rc.4
           token: ${{ github.token }}
       - name: Validate manifest
         run: |
@@ -341,9 +341,9 @@ jobs:
         with:
           fetch-depth: 0
       - name: Setup CLI
-        uses: stablekernel/cascade/.github/actions/setup-cli@v1.1.4-rc.3
+        uses: stablekernel/cascade/.github/actions/setup-cli@v1.1.4-rc.4
         with:
-          version: v1.1.4-rc.3
+          version: v1.1.4-rc.4
           token: ${{ github.token }}
       - name: Fetch env branches and tags
         run: |
