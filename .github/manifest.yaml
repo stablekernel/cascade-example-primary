@@ -42,6 +42,11 @@ ci:
                         workflow: .github/workflows/deploy-artifact-b.yaml
     state:
         prod: {}
+        release:
+            sha: 043fde3a6121045ba0b440e77f8b86a75b82b12b
+            version: v0.1.0
+            committed_at: "2026-12-07T06:12:25Z"
+            committed_by: joshua-temple
         staging:
             sha: 043fde3a6121045ba0b440e77f8b86a75b82b12b
             version: v0.1.0-rc.0
@@ -75,6 +80,6 @@ ci:
                         artifact_name: widget-b-b2026120706113222656
     latest_release:
         version: v0.1.0
-        sha: 1334d23c17083f026bd73b82366e1ed9a4de9027
-        released_on: "2026-12-06T07:13:21Z"
+        sha: 043fde3a6121045ba0b440e77f8b86a75b82b12b
+        released_on: "2026-12-07T06:12:25Z"
         released_by: joshua-temple
