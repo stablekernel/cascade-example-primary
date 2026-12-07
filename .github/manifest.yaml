@@ -7,8 +7,8 @@ ci:
         environments:
             - staging
             - prod
-        cli_version: v1.1.4-rc.5
-        cli_version_sha: 3eeb063b3f39511635b6513a6ec19e6f2e81c5c4
+        cli_version: v1.1.4-rc.6
+        cli_version_sha: f2c666057ffa1a1eaa675db8317da8d029209e6a
         state_token: ${{ secrets.CASCADE_STATE_TOKEN }}
         manifest_file: .github/manifest.yaml
         manifest_key: ci
@@ -49,7 +49,7 @@ ci:
             committed_by: joshua-temple
         staging:
             sha: 043fde3a6121045ba0b440e77f8b86a75b82b12b
-            version: v0.1.0-rc.0
+            version: v1.1.4-rc.6
             committed_at: "2026-12-07T06:07:03Z"
             committed_by: joshua-temple
             builds:
