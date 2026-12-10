@@ -51,10 +51,10 @@ jobs:
           token: ${{ secrets.CASCADE_STATE_TOKEN }}
 
       - name: Setup CLI
-        uses: stablekernel/cascade/.github/actions/setup-cli@v1.2.1-rc.0
+        uses: stablekernel/cascade/.github/actions/setup-cli@v1.2.2-rc.0
         with:
           token: ${{ secrets.CASCADE_STATE_TOKEN }}
-          version: v1.2.1-rc.0
+          version: v1.2.2-rc.0
 
       - name: Configure Git
         run: |

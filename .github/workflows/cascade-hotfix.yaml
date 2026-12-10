@@ -73,9 +73,9 @@ jobs:
         with:
           fetch-depth: 0
       - name: Setup CLI
-        uses: stablekernel/cascade/.github/actions/setup-cli@v1.2.1-rc.0
+        uses: stablekernel/cascade/.github/actions/setup-cli@v1.2.2-rc.0
         with:
-          version: v1.2.1-rc.0
+          version: v1.2.2-rc.0
           token: ${{ github.token }}
       - name: Fetch env branches and tags
         run: |
@@ -123,9 +123,9 @@ jobs:
         with:
           fetch-depth: 0
       - name: Setup CLI
-        uses: stablekernel/cascade/.github/actions/setup-cli@v1.2.1-rc.0
+        uses: stablekernel/cascade/.github/actions/setup-cli@v1.2.2-rc.0
         with:
-          version: v1.2.1-rc.0
+          version: v1.2.2-rc.0
           token: ${{ github.token }}
       - name: Fetch env branches and tags
         run: |
@@ -239,9 +239,9 @@ jobs:
         with:
           fetch-depth: 0
       - name: Setup CLI
-        uses: stablekernel/cascade/.github/actions/setup-cli@v1.2.1-rc.0
+        uses: stablekernel/cascade/.github/actions/setup-cli@v1.2.2-rc.0
         with:
-          version: v1.2.1-rc.0
+          version: v1.2.2-rc.0
           token: ${{ github.token }}
       - name: Validate manifest
         run: |
@@ -326,7 +326,7 @@ jobs:
 
   finalize:
     name: Finalize Hotfix
-    needs: [context, deploy-app]
+    needs: [context, deploy-app, build-app, build-sharedlib]
     if: success() && github.event_name == 'pull_request' && github.event.pull_request.merged == true && contains(github.event.pull_request.labels.*.name, 'cascade-hotfix')
     runs-on: ubuntu-latest
     permissions:
@@ -341,9 +341,9 @@ jobs:
         with:
           fetch-depth: 0
       - name: Setup CLI
-        uses: stablekernel/cascade/.github/actions/setup-cli@v1.2.1-rc.0
+        uses: stablekernel/cascade/.github/actions/setup-cli@v1.2.2-rc.0
         with:
-          version: v1.2.1-rc.0
+          version: v1.2.2-rc.0
           token: ${{ github.token }}
       - name: Fetch env branches and tags
         run: |
@@ -359,4 +359,7 @@ jobs:
             --target-env "$TARGET_ENV" \
             --merge-sha "$MERGE_SHA" \
             --fix-sha "$FIX_SHA" \
+            --build-result "app=${{ needs.build-app.result }}" \
+            --build-result "sharedlib=${{ needs.build-sharedlib.result }}" \
+            --build-artifact "sharedlib=${{ needs.build-sharedlib.outputs.artifact_id }}" \
             --base-sha "$BASE_SHA"
