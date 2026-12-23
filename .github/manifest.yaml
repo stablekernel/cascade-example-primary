@@ -65,6 +65,14 @@ ci:
                     deployed_by: joshua-temple
                     artifacts:
                         artifact_id: artifact-a-a17980099250001
+                artifact-b:
+                    repo: stablekernel/cascade-example-artifact-b
+                    sha: b17980099250002
+                    version: v2.0.0
+                    deployed_at: "2026-12-23T07:12:23Z"
+                    deployed_by: joshua-temple
+                    artifacts:
+                        artifact_name: widget-b-b17980099250002
     latest_release:
         version: v0.1.0
         sha: 5b95aa392cd8aab93a4dd0fbf6d655f4349d3172
