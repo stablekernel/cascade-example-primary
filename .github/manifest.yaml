@@ -1,66 +1,76 @@
 ci:
-  config:
-    schema_version: 1
-    trunk_branch: main
-    triggers:
-      - src/**
-    environments:
-      - staging
-      - prod
-    cli_version: v1.3.0-dryrun.247
-    cli_version_sha: c13e99d696b119d6416be6a856a4c3a23d5b5fda
-    state_token: ${{ secrets.CASCADE_STATE_TOKEN }}
-    manifest_file: .github/manifest.yaml
-    manifest_key: ci
-    builds:
-      - name: app
-        workflow: .github/workflows/build-app.yaml
-        triggers: []
-      - name: sharedlib
-        workflow: stablekernel/cascade-example-artifact-a/.github/workflows/build-shared.yaml@main
-        triggers: []
-    deploys:
-      - name: app
-        workflow: .github/workflows/deploy-app.yaml
-        triggers: []
-    external:
-      - repo: stablekernel/cascade-example-artifact-a
-        ref: main
+    config:
+        schema_version: 1
+        trunk_branch: main
+        triggers:
+            - src/**
+        environments:
+            - staging
+            - prod
+        cli_version: v1.3.0-dryrun.247
+        cli_version_sha: c13e99d696b119d6416be6a856a4c3a23d5b5fda
+        state_token: ${{ secrets.CASCADE_STATE_TOKEN }}
+        manifest_file: .github/manifest.yaml
+        manifest_key: ci
+        builds:
+            - name: app
+              workflow: .github/workflows/build-app.yaml
+              triggers: []
+            - name: sharedlib
+              workflow: stablekernel/cascade-example-artifact-a/.github/workflows/build-shared.yaml@main
+              triggers: []
         deploys:
-          - name: artifact-a
-            workflow: .github/workflows/deploy-artifact-a.yaml
-            on_update:
-              deploy:
-                workflow: .github/workflows/deploy-artifact-a.yaml
-      - repo: stablekernel/cascade-example-artifact-b
-        ref: main
-        deploys:
-          - name: artifact-b
-            workflow: .github/workflows/deploy-artifact-b.yaml
-            on_update:
-              deploy:
-                workflow: .github/workflows/deploy-artifact-b.yaml
-  state:
-    staging:
-      sha: c3ff781da9be47fdd51c2f814fe8806808650199
-      version: v0.1.0-rc.0
-      committed_at: "2026-12-24T15:58:51Z"
-      committed_by: joshua-temple
-      deploys:
-        app:
-          sha: c3ff781da9be47fdd51c2f814fe8806808650199
-          deployed_at: "2026-12-24T15:58:51Z"
-          deployed_by: joshua-temple
-      builds:
-        app:
-          sha: c3ff781da9be47fdd51c2f814fe8806808650199
-          successful_sha: c3ff781da9be47fdd51c2f814fe8806808650199
-        sharedlib:
-          sha: c3ff781da9be47fdd51c2f814fe8806808650199
-          successful_sha: c3ff781da9be47fdd51c2f814fe8806808650199
-          artifact_id: artifact-a-c3ff781da9be47fdd51c2f814fe8806808650199
-  latest_release:
-    version: v0.1.0
-    sha: 0104a4d79dcaf04ffd5c3565212b2c81e7e8a8e2
-    released_on: "2026-12-24T07:18:56Z"
-    released_by: joshua-temple
+            - name: app
+              workflow: .github/workflows/deploy-app.yaml
+              triggers: []
+        external:
+            - repo: stablekernel/cascade-example-artifact-a
+              ref: main
+              deploys:
+                - name: artifact-a
+                  workflow: .github/workflows/deploy-artifact-a.yaml
+                  on_update:
+                    deploy:
+                        workflow: .github/workflows/deploy-artifact-a.yaml
+            - repo: stablekernel/cascade-example-artifact-b
+              ref: main
+              deploys:
+                - name: artifact-b
+                  workflow: .github/workflows/deploy-artifact-b.yaml
+                  on_update:
+                    deploy:
+                        workflow: .github/workflows/deploy-artifact-b.yaml
+    state:
+        prod: {}
+        staging:
+            sha: c3ff781da9be47fdd51c2f814fe8806808650199
+            version: v0.1.0-rc.0
+            committed_at: "2026-12-24T15:58:51Z"
+            committed_by: joshua-temple
+            builds:
+                app:
+                    sha: c3ff781da9be47fdd51c2f814fe8806808650199
+                    successful_sha: c3ff781da9be47fdd51c2f814fe8806808650199
+                sharedlib:
+                    sha: c3ff781da9be47fdd51c2f814fe8806808650199
+                    successful_sha: c3ff781da9be47fdd51c2f814fe8806808650199
+                    artifact_id: artifact-a-c3ff781da9be47fdd51c2f814fe8806808650199
+            deploys:
+                app:
+                    sha: c3ff781da9be47fdd51c2f814fe8806808650199
+                    deployed_at: "2026-12-24T15:58:51Z"
+                    deployed_by: joshua-temple
+            external:
+                artifact-b:
+                    repo: stablekernel/cascade-example-artifact-b
+                    sha: b17981279570002
+                    version: v2.0.0
+                    deployed_at: "2026-12-24T15:59:31Z"
+                    deployed_by: joshua-temple
+                    artifacts:
+                        artifact_name: widget-b-b17981279570002
+    latest_release:
+        version: v0.1.0
+        sha: 0104a4d79dcaf04ffd5c3565212b2c81e7e8a8e2
+        released_on: "2026-12-24T07:18:56Z"
+        released_by: joshua-temple
