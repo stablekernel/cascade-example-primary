@@ -40,7 +40,25 @@ ci:
             on_update:
               deploy:
                 workflow: .github/workflows/deploy-artifact-b.yaml
-  state: {}
+  state:
+    staging:
+      sha: 0104a4d79dcaf04ffd5c3565212b2c81e7e8a8e2
+      version: v0.1.0-rc.0
+      committed_at: "2026-12-24T07:12:36Z"
+      committed_by: joshua-temple
+      deploys:
+        app:
+          sha: 0104a4d79dcaf04ffd5c3565212b2c81e7e8a8e2
+          deployed_at: "2026-12-24T07:12:36Z"
+          deployed_by: joshua-temple
+      builds:
+        app:
+          sha: 0104a4d79dcaf04ffd5c3565212b2c81e7e8a8e2
+          successful_sha: 0104a4d79dcaf04ffd5c3565212b2c81e7e8a8e2
+        sharedlib:
+          sha: 0104a4d79dcaf04ffd5c3565212b2c81e7e8a8e2
+          successful_sha: 0104a4d79dcaf04ffd5c3565212b2c81e7e8a8e2
+          artifact_id: artifact-a-0104a4d79dcaf04ffd5c3565212b2c81e7e8a8e2
   latest_release:
     version: v0.1.0
     sha: e27b5eedd968f977a4fb9367a3f58541783ca293
