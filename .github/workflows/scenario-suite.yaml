@@ -824,11 +824,25 @@ jobs:
 
       # The manage-release action shells out to the cascade CLI, so it must be
       # on PATH (matches promote.yaml's finalize job, which installs it first).
+      - name: Resolve CLI pin
+        id: cli-pin
+        # A scheduled run has no cascade_version input; install the CLI the
+        # manifest pins (#756) instead of a hardcoded fallback.
+        run: |
+          set -euo pipefail
+          pin="$(sed -nE 's/^[[:space:]]*cli_version:[[:space:]]*["'"'"']?([^"'"'"'[:space:]#]+).*/\1/p' .github/manifest.yaml | head -n1)"
+          if [ -z "$pin" ]; then
+            echo "::error::no cli_version in .github/manifest.yaml"
+            exit 1
+          fi
+          echo "version=$pin" >> "$GITHUB_OUTPUT"
+          echo "manifest pins cascade CLI $pin"
+
       - name: Setup CLI
         uses: stablekernel/cascade/.github/actions/setup-cli@v1.3.0
         with:
           token: ${{ secrets.CASCADE_STATE_TOKEN }}
-          version: ${{ inputs.cascade_version || 'v0.16.6' }}
+          version: ${{ inputs.cascade_version || steps.cli-pin.outputs.version }}
 
       # The staging prerelease that merge-and-build cut still exists (the
       # terminal promote-staging job that publishes it runs after this job).
