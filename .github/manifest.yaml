@@ -68,10 +68,12 @@ ci:
             external:
                 artifact-a:
                     repo: stablekernel/cascade-example-artifact-a
-                    sha: 2e6dfd789b6fe45351798732628c55a704147b06
-                    version: v0.1.0-rc.7
-                    deployed_at: "2026-12-30T06:40:02Z"
+                    sha: a2026123006400714291
+                    version: v1.0.0
+                    deployed_at: "2026-12-30T06:40:29Z"
                     deployed_by: joshua-temple
+                    artifacts:
+                        artifact_id: artifact-a-a2026123006400714291
                 artifact-b:
                     repo: stablekernel/cascade-example-artifact-b
                     sha: b17984761880002
